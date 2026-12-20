@@ -1,0 +1,911 @@
+<!-- Pet Health Summary & WhatsApp Queue — Sumukha Pet Clinic --><!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Health Summary &amp; WhatsApp Queue — Sumukha Pet Clinic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6B46',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E1',
+        'on-success-container': '#0B3D26',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#4D2C00',
+        'light-primary': '#006057',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F7A70',
+        'light-on-primary-container': '#B4FFF3',
+        'light-secondary': '#9A442D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC9174',
+        'light-on-secondary-container': '#742814',
+        'light-tertiary': '#84442D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A15B43',
+        'light-on-tertiary-container': '#FFEEE9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BEC9C6',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#83D5C9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#83D5C9',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#1F7A70',
+        'dark-on-primary-container': '#B4FFF3',
+        'dark-secondary': '#FFB4A1',
+        'dark-on-secondary': '#5D1805',
+        'dark-secondary-container': '#7F301B',
+        'dark-on-secondary-container': '#FFA087',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#55200C',
+        'dark-tertiary-container': '#A15B43',
+        'dark-on-tertiary-container': '#FFEEE9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BEC9C6',
+        'dark-outline': '#889390',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#006A61',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Private Clinic Header -->
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-page-margin sm:px-gutter-lg py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">clinical_notes</span>
+        </div>
+        <div class="min-w-0">
+          <span data-design-text-token="title-md" class="block font-headline text-title-md text-light-on-surface leading-tight truncate">Sumukha Pet Clinic</span>
+          <span data-design-text-token="label-sm" class="block font-body text-label-sm text-light-on-surface-variant truncate">Case Summary &amp; WhatsApp Queue</span>
+        </div>
+      </div>
+
+      <nav aria-label="Clinic staff navigation" class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <a href="../owner_admin_dashboard/code.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline">Dashboard</span>
+        </a>
+        <a href="../owner_login/code.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-secondary text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline">Sign Out</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Confirmation Banner -->
+  <div id="case-toast" hidden role="status" aria-live="polite" class="max-w-7xl mx-auto px-page-margin sm:px-gutter-lg pt-gutter-md">
+    <div class="rounded-lg bg-success-container text-on-success-container border border-success/20 px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+        <span id="case-toast-text" data-design-text-token="label-lg" class="font-body text-label-lg">Case saved and WhatsApp summary prepared.</span>
+      </div>
+      <button id="close-case-toast" type="button" aria-label="Dismiss notification" class="text-on-success-container hover:opacity-75 shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-page-margin sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+
+    <!-- Page Intro -->
+    <section class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-gutter-sm">
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          Veterinary Case Summary &amp; WhatsApp Queue
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">
+          Complete the clinical record during consultation and send the formatted summary directly to the pet parent via WhatsApp.
+        </p>
+      </div>
+      <a href="#whatsapp-queue-section" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-success-container text-on-success-container text-label-md hover:opacity-90 transition-opacity duration-state-change shrink-0 self-start sm:self-auto">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_upcoming</span>
+        <span data-design-text-token="label-md">Jump to Reminder Queue</span>
+      </a>
+    </section>
+
+    <!-- Comprehensive Veterinary Case Summary Form -->
+    <form id="vet-case-form" data-endpoint="/api/cases" class="flex flex-col gap-gutter-lg">
+
+      <!-- Section 1: Clinic & Case Header -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Clinic &amp; Case Header</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Attending veterinarian credentials and case reference.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">badge</span>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <label for="vet-name" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Veterinarian Name</span>
+            <input id="vet-name" name="vet_name" type="text" value="Dr. Jayanth" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="vet-qualifications" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Qualifications</span>
+            <input id="vet-qualifications" name="vet_qualifications" type="text" value="B.V.Sc &amp; A.H." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="vet-reg-no" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">KVC Registration No.</span>
+            <input id="vet-reg-no" name="vet_reg_no" type="text" value="KVC-4821" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono tabular-nums text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="case-no" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Case No.</span>
+            <input id="case-no" name="case_no" type="text" placeholder="e.g. SPC-2026-104" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="consultation-date" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Consultation Date</span>
+            <input id="consultation-date" name="consultation_date" type="date" value="2026-12-20" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 2: Pet Parent Details -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Pet Parent Details</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WhatsApp-enabled phone number is mandatory for sending case summaries and reminders.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">chat</span>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <label for="parent-name" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Pet Parent Name <span class="text-light-error">*</span></span>
+            <input id="parent-name" name="parent_name" type="text" required placeholder="e.g. Priya Nair" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="parent-phone" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">WhatsApp Phone Number <span class="text-light-error">*</span></span>
+            <input id="parent-phone" name="parent_phone" type="tel" required inputmode="tel" placeholder="+91 98765 43210" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="parent-email" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Email (Optional)</span>
+            <input id="parent-email" name="parent_email" type="email" placeholder="parent@example.com" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="parent-address" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Address (Optional)</span>
+            <input id="parent-address" name="parent_address" type="text" placeholder="e.g. S.S. Puram, Tumakuru" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 3: Patient Details -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">3. Patient Details</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Signalment and baseline vitals.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">pets</span>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <label for="pet-name" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Pet Name <span class="text-light-error">*</span></span>
+            <input id="pet-name" name="pet_name" type="text" required placeholder="e.g. Bruno" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="pet-species" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Species</span>
+            <select id="pet-species" name="pet_species" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              <option value="Canine">Canine (Dog)</option>
+              <option value="Feline">Feline (Cat)</option>
+              <option value="Avian / Exotic">Avian / Exotic</option>
+            </select>
+          </label>
+          <label for="pet-breed" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Breed</span>
+            <input id="pet-breed" name="pet_breed" type="text" placeholder="e.g. Beagle" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="pet-age" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Age</span>
+            <input id="pet-age" name="pet_age" type="text" placeholder="e.g. 3 Years" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="pet-gender" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Gender</span>
+            <select id="pet-gender" name="pet_gender" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              <option value="Male">Male</option>
+              <option value="Male (Neutered)">Male (Neutered)</option>
+              <option value="Female">Female</option>
+              <option value="Female (Spayed)">Female (Spayed)</option>
+            </select>
+          </label>
+          <label for="pet-color" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Primary Color</span>
+            <input id="pet-color" name="pet_color" type="text" placeholder="e.g. Tricolor" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="pet-weight" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Body Weight (kg)</span>
+            <input id="pet-weight" name="pet_weight" type="text" placeholder="e.g. 12.4 kg" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="pet-temp" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Temperature (°F)</span>
+            <input id="pet-temp" name="pet_temp" type="text" placeholder="e.g. 101.6 °F" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 4: Clinical Exam & History -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">4. Clinical Exam &amp; History</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Presenting complaint and structured physical examination findings.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">stethoscope</span>
+        </header>
+
+        <label for="presenting-complaint" class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-light-on-surface">Presenting Complaint / History</span>
+          <textarea id="presenting-complaint" name="presenting_complaint" rows="2" placeholder="Duration of symptoms, appetite, water intake, vaccination/deworming history..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <label for="exam-ga" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">GA (General Appearance)</span>
+            <input id="exam-ga" name="exam_ga" type="text" placeholder="Alert, responsive" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-cmm" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">CMM (Conjunctival)</span>
+            <input id="exam-cmm" name="exam_cmm" type="text" placeholder="Pink, moist" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-omm" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">OMM (Oral Mucosa)</span>
+            <input id="exam-omm" name="exam_omm" type="text" placeholder="Pink, no lesions" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-sft-crt" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">SFT / CRT</span>
+            <input id="exam-sft-crt" name="exam_sft_crt" type="text" placeholder="&lt; 2 sec" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-ent" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">ENT</span>
+            <input id="exam-ent" name="exam_ent" type="text" placeholder="NAD / mild erythema" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-pln" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">PLN (Lymph Nodes)</span>
+            <input id="exam-pln" name="exam_pln" type="text" placeholder="Not enlarged" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-auscultation" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Auscultation (Heart/Lungs)</span>
+            <input id="exam-auscultation" name="exam_auscultation" type="text" placeholder="Clear, no murmur" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-abdomen" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Abd Palpation</span>
+            <input id="exam-abdomen" name="exam_abdomen" type="text" placeholder="Soft, non-painful" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-skin" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Skin / Coat</span>
+            <input id="exam-skin" name="exam_skin" type="text" placeholder="Clean, no ectoparasites" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="exam-gait" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Gait / Posture</span>
+            <input id="exam-gait" name="exam_gait" type="text" placeholder="Normal weight-bearing" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 5: Diagnostic Plan (Lab Panels & Imaging) -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">5. Diagnostic Plan (Lab Panels &amp; Imaging)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">CBC, LFT, KFT values with reference ranges and radiograph/DR findings.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">biotech</span>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <!-- CBC & Imaging -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="lab-cbc" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface">CBC (Complete Blood Count)</span>
+              <input id="lab-cbc" name="lab_cbc" type="text" placeholder="e.g. Hb 14.2 g/dL, WBC 9.8, PLT 280k (WNL)" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm font-mono text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+            </label>
+            <label for="imaging-notes" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-light-on-surface">Imaging Notes (Radiograph / DR Views)</span>
+              <textarea id="imaging-notes" name="imaging_notes" rows="2" placeholder="e.g. Lateral &amp; VD thoracic/abdominal views — no radiopaque foreign body..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+            </label>
+          </div>
+
+          <!-- LFT & KFT Reference Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-2">
+              <span class="font-headline text-label-md text-light-primary">LFT Panel</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label for="lft-gpt" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">GPT (10–100 U/L)</span>
+                  <input id="lft-gpt" name="lft_gpt" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="lft-got" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">GOT (10–80 U/L)</span>
+                  <input id="lft-got" name="lft_got" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="lft-tp" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">TP (5.4–7.5 g/dL)</span>
+                  <input id="lft-tp" name="lft_tp" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="lft-alb" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">ALB (2.5–4.0 g/dL)</span>
+                  <input id="lft-alb" name="lft_alb" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="lft-alp" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">ALP (20–150 U/L)</span>
+                  <input id="lft-alp" name="lft_alp" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="lft-tbil" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">TBIL (0.1–0.6 mg/dL)</span>
+                  <input id="lft-tbil" name="lft_tbil" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-2">
+              <span class="font-headline text-label-md text-light-primary">KFT Panel</span>
+              <div class="grid grid-cols-2 gap-2">
+                <label for="kft-ua" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">UA (0.2–1.2 mg/dL)</span>
+                  <input id="kft-ua" name="kft_ua" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="kft-ip" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">IP (2.5–6.0 mg/dL)</span>
+                  <input id="kft-ip" name="kft_ip" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="kft-cre" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">CRE (0.5–1.5 mg/dL)</span>
+                  <input id="kft-cre" name="kft_cre" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+                <label for="kft-bun" class="flex flex-col gap-0.5">
+                  <span class="text-label-sm text-light-on-surface-variant">BUN (7–27 mg/dL)</span>
+                  <input id="kft-bun" name="kft_bun" type="text" placeholder="—" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-body-sm font-mono">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Diagnosis & Treatment -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">6. Diagnosis &amp; Treatment</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Provisional/Differential diagnosis and in-clinic procedures performed.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">medical_services</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label for="diagnosis-tdx" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Provisional / Differential Diagnosis (TDx / DDx) <span class="text-light-error">*</span></span>
+            <textarea id="diagnosis-tdx" name="diagnosis_tdx" rows="3" required placeholder="e.g. TDx: Acute otitis externa · DDx: Allergic dermatitis" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+          </label>
+          <label for="treatment-plan" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Treatment Plan &amp; In-Clinic Procedures</span>
+            <textarea id="treatment-plan" name="treatment_plan" rows="3" placeholder="e.g. Gentle ear canal lavage, Inj. Meloxicam 0.2 mg/kg SC..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 7: Dynamic Prescription Table -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">7. Prescription Table</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Add take-home medications, dosage, frequency, and route instructions.</p>
+          </div>
+          <button id="add-rx-row-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface-variant text-light-primary text-label-md hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>Add Row</span>
+          </button>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-light-outline-variant text-label-sm text-light-on-surface-variant">
+                <th class="py-2 pr-3 font-medium">Medication</th>
+                <th class="py-2 pr-3 font-medium">Dosage</th>
+                <th class="py-2 pr-3 font-medium">Frequency &amp; Duration</th>
+                <th class="py-2 pr-3 font-medium">Food / Route Instructions</th>
+                <th class="py-2 text-right font-medium w-12">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="rx-table-body" class="divide-y divide-light-outline-variant">
+              <tr class="rx-row">
+                <td class="py-2.5 pr-3">
+                  <input name="rx_medication[]" type="text" placeholder="e.g. Otic Soothing Drops" class="rx-med w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                </td>
+                <td class="py-2.5 pr-3">
+                  <input name="rx_dosage[]" type="text" placeholder="e.g. 2 drops" class="rx-dose w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm font-mono focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                </td>
+                <td class="py-2.5 pr-3">
+                  <input name="rx_frequency[]" type="text" placeholder="e.g. BID × 5 days" class="rx-freq w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                </td>
+                <td class="py-2.5 pr-3">
+                  <input name="rx_route[]" type="text" placeholder="e.g. Topical · Both ears" class="rx-route w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                </td>
+                <td class="py-2.5 text-right">
+                  <button type="button" aria-label="Delete prescription row" class="delete-rx-row-btn text-light-error hover:opacity-75 p-1">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 8: Discharge & Reminders -->
+      <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">8. Discharge &amp; Reminders</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Set follow-up and next vaccination dates to populate the automated WhatsApp reminder queue.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">event_available</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <label for="discharge-notes" class="flex flex-col gap-gutter-xs md:col-span-3">
+            <span class="font-body text-label-md text-light-on-surface">Discharge Notes &amp; Home Care</span>
+            <textarea id="discharge-notes" name="discharge_notes" rows="2" placeholder="Diet advice, activity restriction, red-flag signs to watch for..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+          </label>
+          <label for="followup-date" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Follow-Up Date</span>
+            <input id="followup-date" name="followup_date" type="date" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="followup-remarks" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Follow-Up Remarks</span>
+            <input id="followup-remarks" name="followup_remarks" type="text" placeholder="e.g. Ear recheck &amp; suture removal" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+          <label for="next-vax-date" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-light-on-surface">Next Vaccination Date</span>
+            <input id="next-vax-date" name="next_vax_date" type="date" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md font-mono text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <span class="text-body-sm text-light-on-surface-variant">Saves case locally and opens a pre-formatted WhatsApp message for the pet parent.</span>
+          <button type="submit" id="save-send-wa-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Save &amp; Send Summary via WhatsApp</span>
+          </button>
+        </div>
+      </section>
+    </form>
+
+    <!-- Sorted Upcoming Follow-Up & Vaccination WhatsApp Reminder Queue -->
+    <section id="whatsapp-queue-section" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md scroll-mt-24">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Upcoming Follow-Up &amp; Vaccination Reminder Queue</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sorted automatically by nearest due date first.</p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-variant text-light-primary text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">sort</span>
+          <span>Nearest Due First</span>
+        </span>
+      </header>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="border-b border-light-outline-variant text-label-sm text-light-on-surface-variant">
+              <th class="py-2.5 pr-4 font-medium">Due Date</th>
+              <th class="py-2.5 pr-4 font-medium">Reminder Type</th>
+              <th class="py-2.5 pr-4 font-medium">Pet &amp; Parent</th>
+              <th class="py-2.5 pr-4 font-medium">WhatsApp Phone</th>
+              <th class="py-2.5 pr-4 font-medium">Status</th>
+              <th class="py-2.5 text-right font-medium">Action</th>
+            </tr>
+          </thead>
+          <tbody id="wa-queue-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sumukha_vet_cases_v1';
+      const DEFAULT_CASES = [
+        {
+          id: 'case-1',
+          caseNo: 'SPC-2026-101',
+          consultationDate: '2026-12-18',
+          petName: 'Bruno',
+          petSpecies: 'Canine',
+          petBreed: 'Beagle',
+          parentName: 'Priya Nair',
+          parentPhone: '+91 98765 43210',
+          diagnosisTdx: 'Mild otitis externa',
+          followUpDate: '2026-12-23',
+          followUpRemarks: 'Ear recheck',
+          nextVaxDate: '2027-01-15',
+          reminderSent: false
+        },
+        {
+          id: 'case-2',
+          caseNo: 'SPC-2026-102',
+          consultationDate: '2026-12-19',
+          petName: 'Milo',
+          petSpecies: 'Feline',
+          petBreed: 'Indie Cat',
+          parentName: 'Karthik Rao',
+          parentPhone: '+91 98450 11223',
+          diagnosisTdx: 'Fungal dermatitis recovery check',
+          followUpDate: '2026-12-21',
+          followUpRemarks: 'Skin scraping review',
+          nextVaxDate: '',
+          reminderSent: true
+        },
+        {
+          id: 'case-3',
+          caseNo: 'SPC-2026-103',
+          consultationDate: '2026-12-20',
+          petName: 'Coco',
+          petSpecies: 'Canine',
+          petBreed: 'Golden Retriever',
+          parentName: 'Meera Sharma',
+          parentPhone: '+91 99001 55443',
+          diagnosisTdx: 'Annual wellness & booster',
+          followUpDate: '',
+          followUpRemarks: '',
+          nextVaxDate: '2026-12-22',
+          reminderSent: false
+        }
+      ];
+
+      function getCases() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : DEFAULT_CASES;
+        } catch (e) {
+          return DEFAULT_CASES;
+        }
+      }
+
+      function saveCases(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+
+      // Dynamic Prescription Table Rows
+      const rxBody = document.getElementById('rx-table-body');
+      const addRxBtn = document.getElementById('add-rx-row-btn');
+
+      function bindRxDelete(row) {
+        const del = row.querySelector('.delete-rx-row-btn');
+        if (del) {
+          del.addEventListener('click', () => {
+            if (rxBody && rxBody.querySelectorAll('.rx-row').length > 1) {
+              row.remove();
+            } else {
+              row.querySelectorAll('input').forEach((inp) => { inp.value = ''; });
+            }
+          });
+        }
+      }
+      if (rxBody) {
+        rxBody.querySelectorAll('.rx-row').forEach(bindRxDelete);
+      }
+      if (addRxBtn && rxBody) {
+        addRxBtn.addEventListener('click', () => {
+          const tr = document.createElement('tr');
+          tr.className = 'rx-row';
+          tr.innerHTML =
+            '<td class="py-2.5 pr-3"><input name="rx_medication[]" type="text" placeholder="Medication name" class="rx-med w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary outline-none"></td>' +
+            '<td class="py-2.5 pr-3"><input name="rx_dosage[]" type="text" placeholder="Dosage" class="rx-dose w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm font-mono focus:border-light-primary outline-none"></td>' +
+            '<td class="py-2.5 pr-3"><input name="rx_frequency[]" type="text" placeholder="Frequency &amp; duration" class="rx-freq w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary outline-none"></td>' +
+            '<td class="py-2.5 pr-3"><input name="rx_route[]" type="text" placeholder="Food / route instructions" class="rx-route w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-sm focus:border-light-primary outline-none"></td>' +
+            '<td class="py-2.5 text-right"><button type="button" aria-label="Delete prescription row" class="delete-rx-row-btn text-light-error hover:opacity-75 p-1"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button></td>';
+          rxBody.appendChild(tr);
+          bindRxDelete(tr);
+        });
+      }
+
+      // Toast
+      const toast = document.getElementById('case-toast');
+      const toastText = document.getElementById('case-toast-text');
+      const closeToast = document.getElementById('close-case-toast');
+      if (closeToast && toast) {
+        closeToast.addEventListener('click', () => { toast.hidden = true; });
+      }
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Render Sorted Queue Table (nearest due date first)
+      const queueTbody = document.getElementById('wa-queue-tbody');
+      function renderQueue() {
+        if (!queueTbody) return;
+        const cases = getCases();
+        const items = [];
+        cases.forEach((c) => {
+          const fu = c.followUpDate || '';
+          const vx = c.nextVaxDate || '';
+          let dueDate = '';
+          let type = '';
+          if (fu && vx) {
+            if (fu <= vx) {
+              dueDate = fu;
+              type = 'Follow-Up' + (c.followUpRemarks ? ' (' + c.followUpRemarks + ')' : '');
+            } else {
+              dueDate = vx;
+              type = 'Vaccination Due';
+            }
+          } else if (fu) {
+            dueDate = fu;
+            type = 'Follow-Up' + (c.followUpRemarks ? ' (' + c.followUpRemarks + ')' : '');
+          } else if (vx) {
+            dueDate = vx;
+            type = 'Vaccination Due';
+          }
+          if (dueDate) {
+            items.push({ caseObj: c, dueDate, type });
+          }
+        });
+
+        items.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+        queueTbody.innerHTML = '';
+
+        if (!items.length) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = '<td colspan="6" class="py-6 text-center text-light-on-surface-variant">No upcoming follow-up or vaccination dates scheduled yet.</td>';
+          queueTbody.appendChild(emptyTr);
+          return;
+        }
+
+        items.forEach(({ caseObj, dueDate, type }) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low/60';
+          const cleanPhone = (caseObj.parentPhone || '').replace(/[^0-9]/g, '');
+          const reminderText =
+            'Hello ' + caseObj.parentName + ', gentle reminder from Sumukha Pet Clinic (Dr. Jayanth): ' +
+            caseObj.petName + ' is due for ' + type + ' on ' + dueDate + '. Evening hours: 6:00 PM - 9:00 PM (Mon-Sat).';
+          const waHref = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(reminderText);
+
+          tr.innerHTML =
+            '<td class="py-3 pr-4 font-mono tabular-nums text-light-primary whitespace-nowrap"></td>' +
+            '<td class="py-3 pr-4 text-light-on-surface"></td>' +
+            '<td class="py-3 pr-4 text-light-on-surface"></td>' +
+            '<td class="py-3 pr-4 font-mono tabular-nums text-light-on-surface-variant whitespace-nowrap"></td>' +
+            '<td class="py-3 pr-4"></td>' +
+            '<td class="py-3 text-right whitespace-nowrap"></td>';
+
+          tr.children[0].textContent = dueDate;
+          tr.children[1].textContent = type;
+          tr.children[2].textContent = caseObj.petName + ' · ' + caseObj.parentName;
+          tr.children[3].textContent = caseObj.parentPhone;
+
+          const statusBadge = document.createElement('span');
+          statusBadge.className = caseObj.reminderSent
+            ? 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm'
+            : 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm';
+          statusBadge.textContent = caseObj.reminderSent ? 'Sent' : 'Pending';
+          tr.children[4].appendChild(statusBadge);
+
+          const sendLink = document.createElement('a');
+          sendLink.href = waHref;
+          sendLink.target = '_blank';
+          sendLink.rel = 'noopener noreferrer';
+          sendLink.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container transition-colors duration-state-change';
+          sendLink.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span><span>Send WhatsApp Reminder</span>';
+          sendLink.addEventListener('click', () => {
+            const all = getCases();
+            const target = all.find((x) => x.id === caseObj.id);
+            if (target) {
+              target.reminderSent = true;
+              saveCases(all);
+              setTimeout(renderQueue, 100);
+            }
+          });
+          tr.children[5].appendChild(sendLink);
+
+          queueTbody.appendChild(tr);
+        });
+      }
+      renderQueue();
+
+      // Submit Form: Save Case & Open Formatted WhatsApp Summary
+      const caseForm = document.getElementById('vet-case-form');
+      if (caseForm) {
+        caseForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const phoneRaw = document.getElementById('parent-phone').value.trim();
+          const cleanPhone = phoneRaw.replace(/[^0-9]/g, '');
+          const petName = document.getElementById('pet-name').value.trim();
+          const parentName = document.getElementById('parent-name').value.trim();
+          const caseNo = document.getElementById('case-no').value.trim();
+          const consultDate = document.getElementById('consultation-date').value;
+          const diagnosisTdx = document.getElementById('diagnosis-tdx').value.trim();
+          const treatmentPlan = document.getElementById('treatment-plan').value.trim();
+          const followUpDate = document.getElementById('followup-date').value;
+          const followUpRemarks = document.getElementById('followup-remarks').value.trim();
+          const nextVaxDate = document.getElementById('next-vax-date').value;
+          const dischargeNotes = document.getElementById('discharge-notes').value.trim();
+
+          const rxLines = [];
+          document.querySelectorAll('#rx-table-body .rx-row').forEach((row) => {
+            const med = row.querySelector('.rx-med')?.value.trim();
+            const dose = row.querySelector('.rx-dose')?.value.trim();
+            const freq = row.querySelector('.rx-freq')?.value.trim();
+            const route = row.querySelector('.rx-route')?.value.trim();
+            if (med) {
+              rxLines.push('• ' + med + (dose ? ' (' + dose + ')' : '') + (freq ? ' — ' + freq : '') + (route ? ' [' + route + ']' : ''));
+            }
+          });
+
+          const newCase = {
+            id: 'case-' + Date.now(),
+            caseNo,
+            consultationDate: consultDate,
+            petName,
+            petSpecies: document.getElementById('pet-species').value,
+            petBreed: document.getElementById('pet-breed').value.trim(),
+            parentName,
+            parentPhone: phoneRaw,
+            diagnosisTdx,
+            followUpDate,
+            followUpRemarks,
+            nextVaxDate,
+            reminderSent: false
+          };
+
+          const list = getCases();
+          list.unshift(newCase);
+          saveCases(list);
+          renderQueue();
+
+          const summaryMsg = [
+            '*Sumukha Pet Clinic — Case Summary*',
+            'Dr. Jayanth (B.V.Sc & A.H., KVC)',
+            'Case: ' + caseNo + ' | Date: ' + consultDate,
+            'Pet: ' + petName + ' | Parent: ' + parentName,
+            'Diagnosis: ' + diagnosisTdx,
+            treatmentPlan ? 'Treatment: ' + treatmentPlan : '',
+            rxLines.length ? 'Prescription:\n' + rxLines.join('\n') : '',
+            dischargeNotes ? 'Home Care: ' + dischargeNotes : '',
+            followUpDate ? 'Follow-Up: ' + followUpDate + (followUpRemarks ? ' (' + followUpRemarks + ')' : '') : '',
+            nextVaxDate ? 'Next Vaccination Due: ' + nextVaxDate : ''
+          ].filter(Boolean).join('\n');
+
+          showToast('Case ' + caseNo + ' saved for ' + petName + '. Opening WhatsApp summary...');
+          window.open('https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(summaryMsg), '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
